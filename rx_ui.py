@@ -12,7 +12,7 @@ REC_FLAG = os.path.join(RECDIR, ".on")  # rx.py records while this file exists
 SETTINGS = os.path.join(HERE, "rx_ui.json")  # last channel, NTSC/PAL and picture options
 MODE_TOOL = os.path.join(HERE, "tools", "stick_mode.sh")  # run as root through pkexec
 BLOCK = "/etc/modprobe.d/zz-wifi-sdr-temp-blacklist.conf"  # present: Linux's driver is kept off the stick (FPV mode)
-ICON = os.path.join(HERE, "icon", "fpv-receiver.png")
+ICON = os.path.join(HERE, "icon", "analog-fpv-stick.png")
 CHANNELS = {"R1": 5658, "R2": 5695, "R3": 5732, "R4": 5769, "R5": 5806, "R6": 5843, "R7": 5880, "R8": 5917}
 OPTIONS = [  # (label, kp_live flag, on by default)
     ("Both antennas (diversity)", "--diversity", True),
