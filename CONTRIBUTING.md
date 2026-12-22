@@ -5,9 +5,9 @@ Help is welcome, and it can be small.
 ## Changes
 
 1. Fork the repository.
-2. Make a small, focused change.
+2. Make a branch for each separate feature or fix, and keep it small.
 3. Run the tests: `python3 -m unittest discover tests`
-4. Open a pull request. Say what you changed and how you tried it.
+4. Open one pull request per branch. Say what you changed and how you tried it.
 
 No adapter is needed for the tests. Run `python3 build.py` first, or the end-to-end tests are skipped.
 

@@ -21,6 +21,9 @@ This is a quick project, coded with an AI agent ([Claude Code](https://claude.co
 - Other RTL8812BU sticks should work. Your mileage may vary with other hardware.
 - Windows is only cross-compiled and macOS is not built yet; **neither has been tried with hardware**. Reports are very welcome.
 
+Want to help? Please do: see [CONTRIBUTING.md](CONTRIBUTING.md). Make a branch for each separate feature and open a
+pull request.
+
 ## What you need
 
 - A USB Wi-Fi stick with the **RTL8812BU** chip, one of these USB IDs:
