@@ -1,0 +1,16 @@
+# build output, recordings, local state
+build/
+recordings/
+rec/
+rx_ui.json
+__pycache__/
+*.cs16
+# local notes and files with paths of one machine
+NOTES.md
+icon/fpv-receiver.desktop
+# other projects looked at while building this; only fpvDROID is used (a submodule)
+/wifi-sdr/
+/devourer/
+/kepyur/
+/PlayRX/
+/FPVDesktopWiFiReceiver/
