@@ -170,6 +170,4 @@ No rights reserved, as far as we can give that:
 ## Use at your own risk
 
 There is no warranty of any kind. This tool only receives. It does not flash the stick: the code it loads goes
-into the chip's RAM and is gone after unplugging. Obey your local radio laws, also for the transmitter you watch.
-In the EU, licence-free use on 5.8 GHz is limited to 25 mW (e.i.r.p.) within 5725-5875 MHz, which not every
-FPV channel is inside.
+into the chip's RAM and is gone after unplugging. Follow your local radio laws; that is your responsibility.
