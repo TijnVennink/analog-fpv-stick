@@ -21,7 +21,8 @@ This is a quick project, coded with an AI agent ([Claude Code](https://claude.co
 - Works well on this system: Ubuntu 22.04, TP-Link Archer T3U, a Meteor75 Pro whoop.
   Tried at 25 mW and 100 mW; range has not been measured.
 - Other RTL8812BU sticks should work. Your mileage may vary with other hardware.
-- Windows is only cross-compiled and macOS is not built yet; **neither has been tried with hardware**. Reports are very welcome.
+- macOS builds and passes the tests on GitHub. Windows has only been cross-compiled. **Neither has been tried with
+  a stick.** Reports are very welcome.
 
 Want to help? Please do: see [CONTRIBUTING.md](CONTRIBUTING.md). Make a branch for each separate feature and open a
 pull request.
@@ -44,13 +45,14 @@ pull request.
 sudo apt install python3 python3-tk git g++-12 cmake ninja-build pkg-config libusb-1.0-0-dev ffmpeg
 ```
 
-**Windows** (untested with a stick): in the [MSYS2](https://www.msys2.org) UCRT64 shell, with git installed:
+**Windows** (untested with a stick): install [MSYS2](https://www.msys2.org), then in its **UCRT64** shell:
 
 ```sh
-pacman -S mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,pkgconf,libusb,python,tk,ffmpeg}
+pacman -S git mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,pkgconf,libusb,python,tk,ffmpeg}
 ```
 
-**macOS** (never built or run on a Mac): Xcode Command Line Tools, then
+**macOS** (builds on GitHub, untested with a stick): install the Xcode Command Line Tools and
+[Homebrew](https://brew.sh), then
 
 ```sh
 brew install cmake ninja pkg-config libusb python-tk ffmpeg
@@ -94,13 +96,22 @@ longer works as a Wi-Fi card until you restore its old driver in Device Manager.
 
 ### 4. Watch
 
-```sh
-./rx_ui.py            # window: channel, options, watch, record, channel ranking
-```
+Plug in the stick, then start the window from the `analog-fpv-stick` folder:
 
-On Windows run `python rx_ui.py`. On Linux, `tools/install_menu.sh` adds "FPV Receiver" to the applications menu.
+| System | Start with |
+|---|---|
+| Linux | `./rx_ui.py` |
+| Windows (MSYS2 UCRT64 shell) | `python rx_ui.py` |
+| macOS | `python3 rx_ui.py` |
+
+In the window, press **Switch to USB 3** after every plug-in, pick your channel and press **Watch**.
+
+On Linux, `tools/install_menu.sh` adds "FPV Receiver" to the applications menu. The Wi-Fi and mode buttons only
+exist on Linux.
 
 ## Command line
+
+On Windows, write `python rx.py` instead of `./rx.py`.
 
 ```sh
 ./rx.py check               # adapter found? USB 3? driver off? access? (Linux)
