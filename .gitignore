@@ -14,3 +14,7 @@ icon/fpv-receiver.desktop
 /kepyur/
 /PlayRX/
 /FPVDesktopWiFiReceiver/
+# Claude Code local files
+.claude/
+CLAUDE.md
+CLAUDE.local.md
