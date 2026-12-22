@@ -1,0 +1,50 @@
+diff --git a/src/recording.cpp b/src/recording.cpp
+index f4fb53a..4df1258 100644
+--- a/src/recording.cpp
++++ b/src/recording.cpp
+@@ -18,6 +18,14 @@
+ #include "stream88xx.h"
+ #include "stream_cu.h"
+ 
++#ifdef _WIN32
++#include <io.h>
++#define O_CLOEXEC O_BINARY  // text mode would corrupt recordings
++#define fsync _commit
++#define ftruncate _chsize_s
++#define gmtime_r(t, out) gmtime_s(out, t)
++#endif
++
+ namespace wsdr {
+ 
+ namespace {
+@@ -59,12 +67,14 @@ bool write_atomic(const std::string &path, const std::string &text) {
+     std::filesystem::remove(tmp, ec);
+     return false;
+   }
++#ifndef _WIN32  // no directory fsync on Windows
+   const std::string dir = std::filesystem::path(path).parent_path().string();
+   const int dfd = ::open(dir.empty() ? "." : dir.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+   if (dfd >= 0) {
+     ::fsync(dfd);
+     ::close(dfd);
+   }
++#endif
+   return true;
+ }
+ } // namespace
+@@ -192,6 +202,7 @@ bool RecFile::put(Out &o, const void *data, size_t n) {
+   // Flush behind: start writeback of each finished 16 MiB block and wait for the one kFlushLag blocks
+   // before it, so dirty pages stay bounded (no huge fsync at the end) while short stalls are absorbed. A
+   // writeback error is reported to these calls (and then not again to fsync): a write failure.
++#ifdef __linux__
+   for (; o.flushed < o.bytes / kFlushBlock; o.flushed++) {
+     int rc = ::sync_file_range(o.fd, static_cast<off_t>(o.flushed * kFlushBlock), kFlushBlock, SYNC_FILE_RANGE_WRITE);
+     if (rc == 0 && o.flushed >= kFlushLag) {
+@@ -206,6 +217,7 @@ bool RecFile::put(Out &o, const void *data, size_t n) {
+       return false;
+     }
+   }
++#endif
+   return true;
+ }
+ 

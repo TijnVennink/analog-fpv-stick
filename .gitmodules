@@ -1,3 +1,4 @@
 [submodule "fpvDROID"]
 	path = fpvDROID
 	url = https://github.com/Auburn/fpvDROID.git
+	ignore = dirty

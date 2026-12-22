@@ -1,0 +1,39 @@
+name: build
+on: [push, pull_request]
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++-12 cmake ninja-build pkg-config libusb-1.0-0-dev binutils-mipsel-linux-gnu xxd
+      - run: python3 build.py --save-fw
+      - run: git diff --exit-code src/fw  # the prebuilt files match the sources
+      - run: python3 -m unittest discover tests
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - run: git config --global core.autocrlf false
+        shell: bash
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit  # for git
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-libusb mingw-w64-ucrt-x86_64-python
+      - run: python3 build.py
+      - run: python3 -m unittest discover tests
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install cmake ninja pkg-config libusb
+      - run: python3 build.py
+      - run: python3 -m unittest discover tests
