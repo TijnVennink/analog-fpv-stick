@@ -147,7 +147,7 @@ class App:
 
     # --- running rx.sh ---
     def job(self, *args):
-        if args[0] != "check" and stick_mode()[0] == "wifi":
+        if args[0] != "check" and stick_mode()[1]:  # Linux's driver really holds the stick
             self.say("The stick is in Wi-Fi mode. Click 'Use as FPV receiver' first."); return
         self.run([sys.executable, "-u", RX, *args], "$ rx.py " + " ".join(args), args[0] == "watch")
 
@@ -222,8 +222,8 @@ class App:
             self.mode.config(text="Mode: FPV receiver")
             self.mode_btn.config(text="Use as Wi-Fi adapter")
         else:
-            self.mode.config(text="Mode: Wi-Fi adapter" + (f" ({iface}, pick a network in the Wi-Fi menu)"
-                                                           if iface else " (driver starting, or stick unplugged)"))
+            self.mode.config(text=f"Mode: Wi-Fi adapter ({iface}, pick a network in the Wi-Fi menu)" if iface
+                             else "Linux's Wi-Fi driver is not blocked (it may take the stick when plugged in)")
             self.mode_btn.config(text="Use as FPV receiver")
         # the driver binds a moment after the switch: look again
         if m == "wifi" and not iface and not getattr(self, "mode_retry", False):
