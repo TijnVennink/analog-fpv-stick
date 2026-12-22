@@ -36,7 +36,7 @@ pull request.
 
 ### 1. Install the dependencies
 
-**Ubuntu 22.04**
+**Ubuntu 22.04 or Debian 12** (Debian tested in a container, not on an installed system)
 
 ```sh
 sudo apt install python3 python3-tk git g++-12 cmake ninja-build pkg-config libusb-1.0-0-dev ffmpeg
