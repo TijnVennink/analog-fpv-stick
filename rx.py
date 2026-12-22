@@ -83,7 +83,7 @@ class Recorder:
         self.ff = subprocess.Popen(
             ["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgb0",
              "-video_size", f"{width}x{height}", "-framerate", str(fps), "-i", "-", "-vf", "setdar=4/3",
-             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p", self.path],
+             "-c:v", "libx264", "-preset", "superfast", "-crf", "23", "-pix_fmt", "yuv420p", self.path],
             stdin=subprocess.PIPE, **own)
         self.q, self.frames, self.dropped = queue.Queue(maxsize=30), 0, 0
         self.thread = threading.Thread(target=self._write, daemon=True); self.thread.start()
