@@ -1,5 +1,7 @@
 # analog-fpv-stick
 
+<img src="icon/fpv-receiver.png" alt="A USB stick receiving video from a whoop" width="160">
+
 **A very simple interface for watching 5.8 GHz analog FPV video on a laptop.** A cheap RTL8812BU USB Wi-Fi stick
 is used as a software radio. The radio and decoder are [fpvDROID](https://github.com/Auburn/fpvDROID)'s; this is
 a small front end that makes them easy to use:
