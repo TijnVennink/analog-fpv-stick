@@ -21,8 +21,10 @@ This is a quick project, coded with an AI agent ([Claude Code](https://claude.co
 - Works well on this system: Ubuntu 22.04, TP-Link Archer T3U, a Meteor75 Pro whoop.
   Tried at 25 mW and 100 mW; range has not been measured.
 - Other RTL8812BU sticks should work. Your mileage may vary with other hardware.
-- macOS builds and passes the tests on GitHub. Windows has only been cross-compiled. **Neither has been tried with
-  a stick.** Reports are very welcome.
+- **Tested with a stick on Linux only, not yet on Windows or macOS.** macOS builds and passes the tests on GitHub;
+  Windows has only been cross-compiled.
+- On Windows or a Mac? Please try it, fix whatever needs fixing and open a pull request. A report of what happened
+  helps too.
 
 Want to help? Please do: see [CONTRIBUTING.md](CONTRIBUTING.md). Make a branch for each separate feature and open a
 pull request.
