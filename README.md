@@ -1,4 +1,4 @@
-# Analog FPV receiver with a USB Wi-Fi stick
+# analog-fpv-stick
 
 **A very simple interface for watching 5.8 GHz analog FPV video on a laptop.** A cheap RTL8812BU USB Wi-Fi stick
 is used as a software radio. The radio and decoder are [fpvDROID](https://github.com/Auburn/fpvDROID)'s; this is
@@ -57,8 +57,8 @@ brew install cmake ninja pkg-config libusb python-tk ffmpeg
 ### 2. Get and build
 
 ```sh
-git clone <URL of this repository> analog_adapter
-cd analog_adapter
+git clone https://github.com/TijnVennink/analog-fpv-stick.git
+cd analog-fpv-stick
 python3 build.py
 ```
 
